@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 import { Application } from '@/types';
 import { isApplicationComplete } from '@/lib/activity-utils';

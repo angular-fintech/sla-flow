@@ -1,6 +1,6 @@
 # Capital Markets SOR Activity Flow Dashboard
 
-A modern UI application for tracking Capital Markets Systems of Record (SORs) and their activities with SLA monitoring. Built with Next.js, React Flow, and ShadCN UI.
+A modern UI application for tracking Capital Markets Systems of Record (SORs) and their activities with SLA monitoring. Built with React, Vite, React Flow, and ShadCN UI.
 
 ## Features
 
@@ -62,11 +62,12 @@ npm install
 npm run dev
 ```
 
-3. Open [http://localhost:3000](http://localhost:3000) in your browser
+3. Open [http://localhost:5173](http://localhost:5173) in your browser (Vite uses port 5173 by default)
 
 ## Project Structure
 
-- `src/app/page.tsx` - Main dashboard page with sidebar and detail view
+- `src/App.tsx` - Main dashboard component with sidebar and detail view
+- `src/main.tsx` - Application entry point
 - `src/components/SORSidebar.tsx` - Left sidebar component listing all SORs
 - `src/components/SORDetailView.tsx` - Main content area showing selected SOR details
 - `src/components/ActivityFlow.tsx` - React Flow visualization component
@@ -76,7 +77,8 @@ npm run dev
 
 ## Tech Stack
 
-- **Next.js 15** - React framework
+- **React 18** - UI library
+- **Vite** - Build tool and dev server
 - **React Flow** - Flow diagram visualization
 - **ShadCN UI** - UI component library
 - **Tailwind CSS** - Styling

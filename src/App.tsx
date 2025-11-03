@@ -1,12 +1,10 @@
-'use client';
-
 import React, { useState, useEffect } from 'react';
 import SORSidebar from '@/components/SORSidebar';
 import SORDetailView from '@/components/SORDetailView';
 import { mockSORs } from '@/data/mock-data';
 import { Application } from '@/types';
 
-export default function Home() {
+function App() {
   const [selectedSORId, setSelectedSORId] = useState<string | null>(null);
   const [selectedSOR, setSelectedSOR] = useState<Application | null>(null);
 
@@ -38,4 +36,6 @@ export default function Home() {
     </div>
   );
 }
+
+export default App;
 
