@@ -78,7 +78,7 @@ export default function ActivityFlow({ application }: ActivityFlowProps) {
   }, [application]);
 
   return (
-    <div className="w-full h-[400px] border rounded-lg bg-gray-50">
+    <div className="w-full h-[400px] border rounded-lg bg-muted/30 border-border">
       <ReactFlowProvider>
         <ReactFlow
           nodes={nodes}

@@ -11,10 +11,10 @@ interface SORSidebarProps {
 
 export default function SORSidebar({ sors, selectedSORId, onSelectSOR }: SORSidebarProps) {
   return (
-    <div className="w-80 border-r bg-white h-screen overflow-y-auto">
-      <div className="p-4 border-b bg-gray-50 sticky top-0 z-10">
-        <h2 className="text-xl font-bold text-gray-900 mb-1">Capital Markets SORs</h2>
-        <p className="text-sm text-gray-600">{sors.length} Systems of Record</p>
+    <div className="w-80 border-r bg-card border-border h-screen overflow-y-auto">
+      <div className="p-4 border-b bg-muted/50 sticky top-0 z-10 border-border">
+        <h2 className="text-xl font-bold text-foreground mb-1">Capital Markets SORs</h2>
+        <p className="text-sm text-muted-foreground">{sors.length} Systems of Record</p>
       </div>
       
       <div className="p-2">
@@ -30,17 +30,17 @@ export default function SORSidebar({ sors, selectedSORId, onSelectSOR }: SORSide
               onClick={() => onSelectSOR(sor.id)}
               className={cn(
                 "w-full text-left p-4 mb-2 rounded-lg border-2 transition-all",
-                "hover:border-blue-400 hover:bg-blue-50",
-                isSelected && "border-blue-600 bg-blue-50 shadow-md",
-                isComplete && "bg-green-50 border-green-300",
-                !isSelected && !isComplete && "border-gray-200 bg-white"
+                "hover:border-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 dark:hover:border-blue-500",
+                isSelected && "border-blue-600 bg-blue-50 dark:bg-blue-900/30 dark:border-blue-500 shadow-md",
+                isComplete && "bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-600",
+                !isSelected && !isComplete && "border-border bg-card"
               )}
             >
               <div className="flex items-start justify-between mb-2">
                 <h3 className={cn(
                   "font-semibold text-sm",
-                  isSelected && "text-blue-900",
-                  !isSelected && "text-gray-900"
+                  isSelected && "text-blue-900 dark:text-blue-300",
+                  !isSelected && "text-foreground"
                 )}>
                   {sor.name}
                 </h3>
@@ -51,10 +51,10 @@ export default function SORSidebar({ sors, selectedSORId, onSelectSOR }: SORSide
                 )}
               </div>
               
-              <div className="flex items-center gap-4 text-xs text-gray-600">
+              <div className="flex items-center gap-4 text-xs text-muted-foreground">
                 <span>{doneCount}/{sor.activities.length} Done</span>
                 {inProgressCount > 0 && (
-                  <span className="text-blue-600 font-medium">{inProgressCount} In Progress</span>
+                  <span className="text-blue-600 dark:text-blue-400 font-medium">{inProgressCount} In Progress</span>
                 )}
               </div>
               

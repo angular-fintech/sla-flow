@@ -12,10 +12,10 @@ interface SORDetailViewProps {
 export default function SORDetailView({ sor }: SORDetailViewProps) {
   if (!sor) {
     return (
-      <div className="flex items-center justify-center h-screen bg-gray-50">
+      <div className="flex items-center justify-center h-screen bg-background">
         <div className="text-center">
-          <h2 className="text-2xl font-semibold text-gray-400 mb-2">No SOR Selected</h2>
-          <p className="text-gray-500">Select a SOR from the sidebar to view its activity flow</p>
+          <h2 className="text-2xl font-semibold text-muted-foreground mb-2">No SOR Selected</h2>
+          <p className="text-muted-foreground">Select a SOR from the sidebar to view its activity flow</p>
         </div>
       </div>
     );
@@ -24,29 +24,29 @@ export default function SORDetailView({ sor }: SORDetailViewProps) {
   const isComplete = isApplicationComplete(sor);
 
   return (
-    <div className="flex-1 overflow-y-auto bg-gray-50 p-8">
+    <div className="flex-1 overflow-y-auto bg-background p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-6">
           <div className="flex items-center justify-between mb-2">
-            <h1 className="text-3xl font-bold text-gray-900">{sor.name}</h1>
+            <h1 className="text-3xl font-bold text-foreground">{sor.name}</h1>
             {isComplete && (
               <span className="px-4 py-2 bg-green-500 text-white rounded-full text-sm font-medium">
                 ✓ All Activities Complete
               </span>
             )}
           </div>
-          <p className="text-gray-600">
+          <p className="text-muted-foreground">
             {sor.activities.length} activities • Status: {isComplete ? 'Complete' : 'In Progress'}
           </p>
         </div>
 
         <Card className={cn(
           "mb-6 transition-all",
-          isComplete && "border-green-500 bg-green-50/50"
+          isComplete && "border-green-500 dark:border-green-600 bg-green-50/50 dark:bg-green-900/20"
         )}>
           <CardHeader>
             <CardTitle className={cn(
-              isComplete && "text-green-700"
+              isComplete && "text-green-700 dark:text-green-300"
             )}>
               Activity Flow
             </CardTitle>
@@ -140,24 +140,24 @@ export default function SORDetailView({ sor }: SORDetailViewProps) {
           </CardContent>
         </Card>
 
-        <div className="mt-6 p-4 bg-white rounded-lg border shadow-sm">
-          <h2 className="text-lg font-semibold mb-3">Legend</h2>
+        <div className="mt-6 p-4 bg-card rounded-lg border border-border shadow-sm">
+          <h2 className="text-lg font-semibold mb-3 text-foreground">Legend</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="flex items-center gap-2">
               <div className="w-4 h-4 bg-gray-400 border border-gray-500 rounded"></div>
-              <span className="text-sm">Not Started</span>
+              <span className="text-sm text-foreground">Not Started</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-4 h-4 bg-blue-500 border border-blue-600 rounded"></div>
-              <span className="text-sm">In Progress</span>
+              <span className="text-sm text-foreground">In Progress</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-4 h-4 bg-green-500 border border-green-600 rounded"></div>
-              <span className="text-sm">Done (SLA Met)</span>
+              <span className="text-sm text-foreground">Done (SLA Met)</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-4 h-4 bg-red-500 border border-red-600 rounded"></div>
-              <span className="text-sm">Done (SLA Missed)</span>
+              <span className="text-sm text-foreground">Done (SLA Missed)</span>
             </div>
           </div>
         </div>
