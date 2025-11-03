@@ -1,59 +1,83 @@
-# SlaFlow
+# Capital Markets SOR Activity Flow Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.7.
+A modern UI application for tracking Capital Markets Systems of Record (SORs) and their activities with SLA monitoring. Built with Next.js, React Flow, and ShadCN UI.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- 📋 **Sidebar Navigation**: List of all Capital Markets SORs on the left
+- 📊 **Interactive Flow View**: Visual activity flow using React Flow when a SOR is selected
+- 🎨 **Color-coded Activity Statuses**: 
+  - Not Started: Gray
+  - In Progress: Blue
+  - Done (SLA Met): Green
+  - Done (SLA Missed): Red
+- ✅ **SLA Tracking**: Automatic SLA breach detection based on completion time
+- 🟢 **SOR Completion Status**: SORs are highlighted green when all activities are complete
+- 📱 **Responsive Design**: Modern UI with ShadCN components
 
+## Layout
+
+- **Left Sidebar**: Lists all Capital Markets SORs with:
+  - SOR name and status
+  - Activity progress indicator (progress bars)
+  - Completion badge for completed SORs
+  - Click to select and view details
+
+- **Main Content Area**: Shows selected SOR's:
+  - Activity flow diagram (React Flow)
+  - Detailed activity cards with SLA information
+  - Status legend
+
+## Activity Flow
+
+Each SOR has 4 sequential activities:
+1. **Trade Data Collection**
+2. **Position Reconciliation**
+3. **PNL Calculation**
+4. **PNL Reporting**
+
+Activities are dependent on the previous one (sequential workflow).
+
+## Activity States
+
+- **Not Started**: Gray color
+- **In Progress**: Blue color
+- **Done (SLA Met)**: Green color
+- **Done (SLA Missed)**: Red color
+
+## SOR Status
+
+- SORs are highlighted green in the sidebar when all activities are completed
+- Selected SOR is highlighted blue
+
+## Getting Started
+
+1. Install dependencies:
 ```bash
-ng serve
+npm install
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+2. Run the development server:
 ```bash
-ng generate component component-name
+npm run dev
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+3. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-```bash
-ng generate --help
-```
+## Project Structure
 
-## Building
+- `src/app/page.tsx` - Main dashboard page with sidebar and detail view
+- `src/components/SORSidebar.tsx` - Left sidebar component listing all SORs
+- `src/components/SORDetailView.tsx` - Main content area showing selected SOR details
+- `src/components/ActivityFlow.tsx` - React Flow visualization component
+- `src/types/index.ts` - TypeScript type definitions
+- `src/lib/activity-utils.ts` - Utility functions for activity status and SLA calculations
+- `src/data/mock-data.ts` - Sample Capital Markets SOR data (5 SORs)
 
-To build the project run:
+## Tech Stack
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Next.js 15** - React framework
+- **React Flow** - Flow diagram visualization
+- **ShadCN UI** - UI component library
+- **Tailwind CSS** - Styling
+- **TypeScript** - Type safety
